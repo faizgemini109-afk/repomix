@@ -3,14 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "PORT=8080 tsx watch src/index.ts",
-    "build": "tsc",
+    "dev": "node init && PORT=8080 tsx watch src/index.ts",
+    "build": "node init && tsc",
     "bundle": "node scripts/bundle.mjs",
     "lint": "node --run lint-tsc",
     "lint-tsc": "tsgo --noEmit -p tsconfig.test.json",
     "test": "vitest",
-    "start": "node dist/index.js",
-    "start:bundle": "node dist-bundled/server.mjs",
+    "start": "node init && node dist/index.js",
+    "start:bundle": "node init && node dist-bundled/server.mjs",
     "clean": "rimraf dist dist-bundled",
     "cloud-deploy": "gcloud builds submit --config=cloudbuild.yaml ."
   },
